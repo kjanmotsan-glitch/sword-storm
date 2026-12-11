@@ -2,10 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=./sword_storm.html">
-<title>Sword Storm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sword Storm — loading…</title>
+<style>html,body{margin:0;height:100%;background:#000;color:#b6ff7a;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center}#s{opacity:.8;letter-spacing:.2em;text-transform:uppercase;font-size:14px}</style>
 </head>
 <body>
-<p>Loading <a href="./sword_storm.html">Sword Storm</a>…</p>
+<div id="s">Assembling the storm…</div>
+<script>
+(async () => {
+  try {
+    const n = 8;
+    const parts = [];
+    for (let i = 0; i < n; i++) {
+      const name = 'parts/part' + String(i).padStart(2, '0') + '.txt';
+      const r = await fetch(name + '?v=1');
+      if (!r.ok) throw new Error('Missing ' + name + ' (' + r.status + ')');
+      parts.push(await r.text());
+      document.getElementById('s').textContent = 'Assembling the storm… ' + (i + 1) + '/' + n;
+    }
+    const html = parts.join('');
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (e) {
+    document.getElementById('s').innerHTML = 'Failed to load demo: ' + e.message +
+      '<br><br>Open <a style="color:#8f8" href="sword_storm.html">sword_storm.html</a> if present, or run locally with <code>npx serve .</code>';
+  }
+})();
+</script>
 </body>
 </html>
